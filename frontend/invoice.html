@@ -25,7 +25,7 @@
   <h2 data-i18n="yourBusiness">بيانات نشاطك</h2>
   <div class="grid">
     <label><span data-i18n="bizName">اسم النشاط</span><input id="bizName" autocomplete="organization" placeholder="مثال: استوديو النور"></label>
-    <label><span data-i18n="vatNo">الرقم الضريبي (15 رقم)</span><input id="vatNo" inputmode="numeric" maxlength="15" placeholder="3xxxxxxxxxxxxx3"></label>
+    <label><span data-i18n="vatNo">الرقم الضريبي (15 رقم)</span><input id="vatNo" inputmode="numeric" maxlength="15" placeholder="3xxxxxxxxxxxxx3"><small id="vatWarn" class="warn"></small></label>
     <label><span data-i18n="phone">رقم الجوال / واتساب</span><input id="bizPhone" inputmode="tel" placeholder="05xxxxxxxx"></label>
     <label><span data-i18n="city">المدينة</span><input id="bizCity" placeholder="الرياض"></label>
   </div>
@@ -71,8 +71,8 @@
       <div id="qrBox" class="qr"></div>
       <div class="totals">
         <p><span data-i18n="subtotal">المجموع قبل الضريبة</span><strong id="pSub"></strong></p>
-        <p id="pDiscRow"><span data-i18n="discountAmt">الخصم</span><strong id="pDisc"></strong></p>
-        <p><span data-i18n="vatAmt">ضريبة 15٪</span><strong id="pVat"></strong></p>
+        <p id="pDiscRow"><span data-i18n="discountAmt">الخصم</span><strong id="pDisc" dir="ltr"></strong></p>
+        <p id="pVatRow"><span data-i18n="vatAmt">ضريبة 15٪</span><strong id="pVat"></strong></p>
         <p class="grand"><span data-i18n="total">الإجمالي (ر.س)</span><strong id="pTotal"></strong></p>
       </div>
     </div>

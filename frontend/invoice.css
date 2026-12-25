@@ -41,3 +41,7 @@ table{width:100%;border-collapse:collapse}th{background:#eef2ff;padding:10px;tex
 .grand{font-size:19px;color:#4338ca;border-top:2px solid #e0e7ff;padding-top:10px}
 .p-brand{text-align:center;color:#94a3b8;font-size:12px;margin-top:22px}
 @media print{body{background:#fff}.bg,.top,.editor{display:none!important}.layout{display:block;padding:0}.panel{box-shadow:none;border:0;padding:0}.preview{box-shadow:none;border-radius:0}}
+
+.warn{color:#b91c1c;font-weight:700;min-height:14px}
+[dir="ltr"] .switch-row{flex-direction:row}
+.preview{min-height:0}
