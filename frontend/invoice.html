@@ -7,13 +7,13 @@
 <meta name="google" content="notranslate">
 <meta name="description" content="أنشئ فاتورة ضريبية أو عرض سعر بالعربي مع ضريبة 15٪ ورمز QR، وحمّل PDF وشاركه عبر واتساب. مجاني، بدون تسجيل.">
 <link rel="stylesheet" href="invoice.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="qrcode.min.js" defer></script>
 </head>
 <body>
 <div class="bg"></div>
 <header class="top">
-  <div class="brand"><span class="logo">🧾</span><div><strong>ASLAM Tools</strong><small data-i18n="tagline">فاتورة احترافية في دقيقة</small></div></div>
-  <button id="langBtn" class="chip" type="button">English</button>
+  <div class="brand"><span class="logo">🧾</span><div><strong>ASLAM Tools</strong><small data-i18n="tagline">فاتورة في ٢٠ ثانية</small></div></div>
+  <select id="langSel" class="chip"><option value="ar">العربية</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="ur">اردو</option></select>
 </header>
 
 <main class="layout">
@@ -40,23 +40,31 @@
   </div>
 
   <h2 data-i18n="items">٣ · وش بعت؟ اكتب الشيء وسعره</h2>
-  <div id="items"></div>
+  <div id="products" class="products"></div><div id="items"></div>
   <button id="addItem" class="ghost" type="button" data-i18n="addItem">+ + شيء آخر</button>
 
   <div class="grid opts">
-    <label class="switch-row"><span data-i18n="vat15">ضريبة القيمة المضافة 15٪</span><input id="vatToggle" type="checkbox" checked></label>
+    <label class="switch-row"><span data-i18n="vat15">ضريبة القيمة المضافة 15٪</span><input id="vatToggle" type="checkbox"></label>
     <label><span data-i18n="discount">خصم ٪</span><input id="discount" type="number" min="0" max="100" value="0"></label>
     <label class="wide"><span data-i18n="notes">ملاحظات / شروط الدفع</span><input id="notes" placeholder="الدفع عند الاستلام / تحويل بنكي"></label>
   </div>
 
   <div class="stickybar"><div class="stickytotal"><span data-i18n="total">الإجمالي (ر.س)</span><strong id="stickyTotal">0.00</strong></div><div class="actions">
-    <button id="pdfBtn" class="primary" type="button" data-i18n="downloadPdf">⬇ تحميل PDF</button>
-    <button id="waBtn" class="wa" type="button" data-i18n="shareWa">مشاركة واتساب</button>
-    <button id="saveBtn" class="ghost" type="button" data-i18n="saveDoc">حفظ ومتابعة الدفع</button>
+    <button id="newBtn" class="primary" type="button" data-i18n="newBill">✅ جديد</button><button id="pdfBtn" class="primary" type="button" data-i18n="pdf">🖨 طباعة / PDF</button>
+    <button id="waBtn" class="wa" type="button" data-i18n="wa">💬 واتساب</button>
+    <button id="saveBtn" class="ghost" type="button" data-i18n="save">💾 حفظ</button>
   </div></div>
   <p class="fine" data-i18n="fine">بياناتك تبقى في متصفحك. هذه الأداة ليست نظام فوترة معتمدًا للمرحلة الثانية (فاتورة) لدى زاتكا.</p>
 
-  <h2 data-i18n="history">فواتيري المحفوظة</h2>
+  <button id="voiceBtn" class="ghost" type="button" data-i18n="voice">🔊 المبلغ</button>
+  <details class="more"><summary data-i18n="setup">⚙ إعداد المنتجات</summary>
+    <div class="grid"><label><span data-i18n="pName">اسم المنتج</span><input id="pName"></label>
+    <label><span data-i18n="pPrice">السعر</span><input id="pPrice" type="number" min="0" step="any"></label>
+    <label><span data-i18n="pPhoto">📷 صورة</span><input id="pPhoto" type="file" accept="image/*"></label></div>
+    <button id="pAdd" class="ghost" type="button" data-i18n="pAdd">+ أضف منتج</button></details>
+  <div class="actions"><button id="backupBtn" class="ghost" type="button" data-i18n="backup">⬇ نسخة احتياطية</button>
+  <label class="ghost filebtn"><span data-i18n="restore">⬆ استرجاع</span><input id="restoreFile" type="file" accept=".json" hidden></label></div>
+  <h2 data-i18n="history">🧾 فواتيري</h2>
   <div id="history" class="history"></div>
 </section>
 
@@ -81,7 +89,7 @@
     <p class="p-brand">ASLAM Tools · aslam-tools.pages.dev/invoice</p>
   </div>
 </section>
-</main>
+</main><div id="toast" class="toast" hidden></div>
 <script src="invoice.js"></script>
 </body>
 </html>
