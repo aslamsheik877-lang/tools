@@ -74,3 +74,10 @@ table{width:100%;border-collapse:collapse}th{background:#eef2ff;padding:10px;tex
 .filebtn{display:grid;place-items:center;cursor:pointer}
 select.chip{appearance:none}
 @media(max-width:600px){.actions{grid-template-columns:1fr 1fr 1fr}.primary,.wa{font-size:15px;padding:16px 6px}}
+
+html,body{overflow-x:hidden;max-width:100%}
+.layout,.panel,.preview{max-width:100%;min-width:0}
+.totals{min-width:0;flex:1}
+.hist{flex-wrap:wrap}
+.p-head{flex-wrap:wrap}
+@media(max-width:600px){.preview{padding:16px}.p-foot{gap:8px}.qr{width:96px;height:96px}.qr img,.qr canvas{width:96px!important;height:96px!important}}

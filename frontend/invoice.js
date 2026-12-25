@@ -76,7 +76,7 @@ function renderHistory(){const t=L[lang],h=history(),box=$("history");box.innerH
   b.onclick=()=>{const hh=history();const i=hh.findIndex(x=>x.docNo===d.docNo);if(i<0)return;hh[i].paid=!hh[i].paid;store("aslam-bills",hh);renderHistory()};
   const o=document.createElement("button");o.textContent=t.open;o.onclick=()=>loadBill(d);
   const del=document.createElement("button");del.textContent=t.del;
-  del.onclick=()=>{if(!confirm(t.confirmDel))return;store("aslam-bills",history().filter(x=>x.docNo!==d.docNo));renderHistory()};
+  del.onclick=()=>{if(del.dataset.arm){store("aslam-bills",history().filter(x=>x.docNo!==d.docNo));renderHistory()}else{del.dataset.arm="1";del.textContent=t.confirmDel;del.classList.add("unpaid");setTimeout(()=>{delete del.dataset.arm;del.textContent=t.del;del.classList.remove("unpaid")},4000)}};
   el.append(b,o,del);
   if(!d.paid&&d.custPhone){const r=document.createElement("button");r.textContent=t.remind;
    r.onclick=()=>window.open(`https://wa.me/${phoneSA(d.custPhone)}?text=${encodeURIComponent(d.docNo+" — "+fmt(d.total)+" SAR")}`,"_blank");el.appendChild(r)}
