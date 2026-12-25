@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منشئ فواتير وعروض أسعار مجاني | ASLAM Tools</title>
+<meta name="google" content="notranslate">
 <meta name="description" content="أنشئ فاتورة ضريبية أو عرض سعر بالعربي مع ضريبة 15٪ ورمز QR، وحمّل PDF وشاركه عبر واتساب. مجاني، بدون تسجيل.">
 <link rel="stylesheet" href="invoice.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
@@ -22,25 +23,25 @@
     <button id="modeQuote" class="seg-btn" type="button" data-i18n="quote">عرض سعر</button>
   </div>
 
-  <h2 data-i18n="yourBusiness">بيانات نشاطك</h2>
+  <h2 data-i18n="yourBusiness">١ · اسم محلك</h2>
   <div class="grid">
-    <label><span data-i18n="bizName">اسم النشاط</span><input id="bizName" autocomplete="organization" placeholder="مثال: استوديو النور"></label>
-    <label><span data-i18n="vatNo">الرقم الضريبي (15 رقم)</span><input id="vatNo" inputmode="numeric" maxlength="15" placeholder="3xxxxxxxxxxxxx3"><small id="vatWarn" class="warn"></small></label>
+    <label><span data-i18n="bizName">اسم المحل</span><input id="bizName" autocomplete="organization" placeholder="مثال: استوديو النور"></label>
+    <details class="more"><summary data-i18n="moreOpts">خيارات إضافية (اختياري)</summary><div class="grid"><label><span data-i18n="vatNo">الرقم الضريبي (15 رقم)</span><input id="vatNo" inputmode="numeric" maxlength="15" placeholder="3xxxxxxxxxxxxx3"><small id="vatWarn" class="warn"></small></label>
     <label><span data-i18n="phone">رقم الجوال / واتساب</span><input id="bizPhone" inputmode="tel" placeholder="05xxxxxxxx"></label>
-    <label><span data-i18n="city">المدينة</span><input id="bizCity" placeholder="الرياض"></label>
+    <label><span data-i18n="city">المدينة</span><input id="bizCity" placeholder="الرياض"></label></div></details>
   </div>
 
-  <h2 data-i18n="customer">العميل</h2>
+  <h2 data-i18n="customer">٢ · اسم الزبون</h2>
   <div class="grid">
-    <label><span data-i18n="custName">اسم العميل</span><input id="custName" placeholder="اسم العميل أو الشركة"></label>
-    <label><span data-i18n="custPhone">جوال العميل (للواتساب)</span><input id="custPhone" inputmode="tel" placeholder="05xxxxxxxx"></label>
+    <label><span data-i18n="custName">اسم ٢ · اسم الزبون</span><input id="custName" placeholder="اسم ٢ · اسم الزبون أو الشركة"></label>
+    <label><span data-i18n="custPhone">جوال ٢ · اسم الزبون (للواتساب)</span><input id="custPhone" inputmode="tel" placeholder="05xxxxxxxx"></label>
     <label><span data-i18n="docNo">رقم المستند</span><input id="docNo"></label>
     <label><span data-i18n="date">التاريخ</span><input id="docDate" type="date"></label>
   </div>
 
-  <h2 data-i18n="items">البنود</h2>
+  <h2 data-i18n="items">٣ · وش بعت؟ اكتب الشيء وسعره</h2>
   <div id="items"></div>
-  <button id="addItem" class="ghost" type="button" data-i18n="addItem">+ إضافة بند</button>
+  <button id="addItem" class="ghost" type="button" data-i18n="addItem">+ + شيء آخر</button>
 
   <div class="grid opts">
     <label class="switch-row"><span data-i18n="vat15">ضريبة القيمة المضافة 15٪</span><input id="vatToggle" type="checkbox" checked></label>
@@ -48,11 +49,11 @@
     <label class="wide"><span data-i18n="notes">ملاحظات / شروط الدفع</span><input id="notes" placeholder="الدفع عند الاستلام / تحويل بنكي"></label>
   </div>
 
-  <div class="actions">
+  <div class="stickybar"><div class="stickytotal"><span data-i18n="total">الإجمالي (ر.س)</span><strong id="stickyTotal">0.00</strong></div><div class="actions">
     <button id="pdfBtn" class="primary" type="button" data-i18n="downloadPdf">⬇ تحميل PDF</button>
     <button id="waBtn" class="wa" type="button" data-i18n="shareWa">مشاركة واتساب</button>
     <button id="saveBtn" class="ghost" type="button" data-i18n="saveDoc">حفظ ومتابعة الدفع</button>
-  </div>
+  </div></div>
   <p class="fine" data-i18n="fine">بياناتك تبقى في متصفحك. هذه الأداة ليست نظام فوترة معتمدًا للمرحلة الثانية (فاتورة) لدى زاتكا.</p>
 
   <h2 data-i18n="history">فواتيري المحفوظة</h2>
