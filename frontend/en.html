@@ -9,7 +9,10 @@
 <link rel="canonical" href="https://aslam-tools.pages.dev/en">
 <meta property="og:title" content="Free Invoice Maker for Shops | ASLAM Tools">
 <meta property="og:description" content="فاتورة في ٣ ضغطات: صورة المنتج، المجموع، واتساب. مجاني وبدون تسجيل.">
-<meta property="og:image" content="https://aslam-tools.pages.dev/og-invoice.svg">
+<meta property="og:image" content="https://aslam-tools.pages.dev/og-invoice.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://aslam-tools.pages.dev/en">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -21,7 +24,7 @@
 <div class="bg"></div>
 <header class="top">
   <div class="brand"><span class="logo">🧾</span><div><strong>ASLAM Tools</strong><small data-i18n="tagline">فاتورة في ٢٠ ثانية</small></div></div>
-  <button id="settingsBtn" class="chip" type="button" aria-label="Settings">⚙</button><select id="langSel" class="chip settings-only"><option value="ar">العربية</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="ur">اردو</option></select>
+  <button id="langBtn" class="chip" type="button" aria-label="Language">🌐 <span id="langBtnLabel">العربية</span></button><button id="settingsBtn" class="chip" type="button" aria-label="Settings">⚙</button>
 </header>
 
 <main class="layout">
@@ -35,7 +38,13 @@
     <button id="modeInvoice" class="seg-btn active" type="button" data-i18n="invoice">🧾 فاتورة</button>
     <button id="modeQuote" class="seg-btn" type="button" data-i18n="quote">📋 عرض سعر</button>
   </div>
-  <h2 data-i18n="items">٣ · وش بعت؟ اضغط على المنتج</h2>
+  <h2 data-i18n="items">👆 وش بعت؟ اضغط على المنتج</h2>
+  <div id="guide" class="guide" hidden>
+    <div class="guide-steps"><span>⚙</span><span class="guide-arrow">➜</span><span>📷</span><span class="guide-arrow">➜</span><span>➕</span><span class="guide-arrow">➜</span><span>👆🧾</span></div>
+    <p data-i18n="guideText">أضف منتجاتك بالصور مرة واحدة، ثم اضغط عليها لعمل الفاتورة</p>
+    <button id="guideBtn" class="primary" type="button" data-i18n="guideBtn">📷 أضف منتج</button>
+    <button id="guideClose" class="guide-close" type="button" aria-label="Close">✕</button>
+  </div>
   <div id="products" class="products"></div>
   <button id="editToggle" class="ghost settings-only" type="button" data-i18n="editItems">✏ تعديل البنود</button>
   <div id="editBox" class="settings-only" hidden>
@@ -55,14 +64,16 @@
       <label class="wide"><span data-i18n="notes">ملاحظات</span><input id="notes"></label><label><span data-i18n="pin">رمز قفل الإعدادات (اختياري)</span><input id="pinSet" inputmode="numeric" maxlength="6"></label>
     </div>
   </details>
-  <div class="stickybar"><div class="stickytotal"><span data-i18n="total">الإجمالي (ر.س)</span><strong id="stickyTotal">0.00</strong></div><div class="actions">
+  <div class="stickybar"><div class="stickytotal"><span data-i18n="total">الإجمالي (ر.س)</span><span class="totalwrap"><strong id="stickyTotal">0.00</strong><button id="voiceBtn" class="voicebtn" type="button" aria-label="Speak total">🔊</button></span></div><div class="actions">
     <button id="newBtn" class="primary" type="button" data-i18n="done">✅ تم</button>
     <button id="waBtn" class="wa" type="button" data-i18n="wa">💬 واتساب</button>
     <button id="pdfBtn" class="primary settings-only" type="button" data-i18n="pdf">🖨 طباعة / PDF</button>
     <button id="saveBtn" class="ghost settings-only" type="button" data-i18n="save">💾 حفظ</button>
   </div></div>
+  <p class="disclaimer" data-i18n="disclaimer">ليست فاتورة ضريبية – للمحلات غير المسجلة في ضريبة القيمة المضافة</p>
+  <div id="backupBanner" class="banner" hidden><span data-i18n="backupRemind">💾 اعمل نسخة احتياطية حتى لا تضيع فواتيرك</span><button id="bannerBackup" type="button" data-i18n="backupNow">⬇ نسخة الآن</button><button id="bannerLater" type="button" data-i18n="later">بعدين</button></div>
   <p class="settings-only fine" data-i18n="fine">بياناتك في جوالك فقط.</p>
-  <button id="voiceBtn" class="settings-only ghost" type="button" data-i18n="voice">🔊 المبلغ</button>
+  <p id="pinHint" class="settings-only banner" hidden data-i18n="pinHint">🔒 ضع رمز PIN حتى لا يغيّر أحد الأسعار</p>
   <details class="settings-only more"><summary data-i18n="setup">⚙ إعداد المنتجات</summary>
     <div class="grid"><label><span data-i18n="pName">اسم المنتج</span><input id="pName"></label>
     <label><span data-i18n="pPrice">السعر</span><input id="pPrice" type="number" min="0" step="any"></label>
@@ -91,10 +102,12 @@
       </div>
     </div>
     <p id="pNotes" class="muted"></p>
+    <p class="p-disclaimer" data-i18n="disclaimer">ليست فاتورة ضريبية – للمحلات غير المسجلة في ضريبة القيمة المضافة</p>
     <p class="p-brand">ASLAM Tools · aslam-tools.pages.dev/invoice</p>
   </div>
 </section>
 </main>
+<div id="langModal" class="paymodal" hidden><div class="paycard langcard"><button type="button" data-langpick="ar">العربية</button><button type="button" data-langpick="en">English</button><button type="button" data-langpick="hi">हिन्दी</button><button type="button" data-langpick="ur">اردو</button></div></div>
 <div id="payModal" class="paymodal" hidden><div class="paycard">
 <p data-i18n="paidQ">الزبون دفع؟</p>
 <button id="cashBtn" type="button" data-i18n="cashPaid">💵 دفع كاش</button>
