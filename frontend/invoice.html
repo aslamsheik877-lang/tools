@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منشئ فواتير وعروض أسعار مجاني | ASLAM Tools</title>
+<meta name="description" content="أنشئ فاتورة ضريبية أو عرض سعر بالعربي مع ضريبة 15٪ ورمز QR، وحمّل PDF وشاركه عبر واتساب. مجاني، بدون تسجيل.">
+<link rel="stylesheet" href="invoice.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+</head>
+<body>
+<div class="bg"></div>
+<header class="top">
+  <div class="brand"><span class="logo">🧾</span><div><strong>ASLAM Tools</strong><small data-i18n="tagline">فاتورة احترافية في دقيقة</small></div></div>
+  <button id="langBtn" class="chip" type="button">English</button>
+</header>
+
+<main class="layout">
+<section class="panel editor">
+  <div class="seg" role="tablist">
+    <button id="modeInvoice" class="seg-btn active" type="button" data-i18n="invoice">فاتورة</button>
+    <button id="modeQuote" class="seg-btn" type="button" data-i18n="quote">عرض سعر</button>
+  </div>
+
+  <h2 data-i18n="yourBusiness">بيانات نشاطك</h2>
+  <div class="grid">
+    <label><span data-i18n="bizName">اسم النشاط</span><input id="bizName" autocomplete="organization" placeholder="مثال: استوديو النور"></label>
+    <label><span data-i18n="vatNo">الرقم الضريبي (15 رقم)</span><input id="vatNo" inputmode="numeric" maxlength="15" placeholder="3xxxxxxxxxxxxx3"></label>
+    <label><span data-i18n="phone">رقم الجوال / واتساب</span><input id="bizPhone" inputmode="tel" placeholder="05xxxxxxxx"></label>
+    <label><span data-i18n="city">المدينة</span><input id="bizCity" placeholder="الرياض"></label>
+  </div>
+
+  <h2 data-i18n="customer">العميل</h2>
+  <div class="grid">
+    <label><span data-i18n="custName">اسم العميل</span><input id="custName" placeholder="اسم العميل أو الشركة"></label>
+    <label><span data-i18n="custPhone">جوال العميل (للواتساب)</span><input id="custPhone" inputmode="tel" placeholder="05xxxxxxxx"></label>
+    <label><span data-i18n="docNo">رقم المستند</span><input id="docNo"></label>
+    <label><span data-i18n="date">التاريخ</span><input id="docDate" type="date"></label>
+  </div>
+
+  <h2 data-i18n="items">البنود</h2>
+  <div id="items"></div>
+  <button id="addItem" class="ghost" type="button" data-i18n="addItem">+ إضافة بند</button>
+
+  <div class="grid opts">
+    <label class="switch-row"><span data-i18n="vat15">ضريبة القيمة المضافة 15٪</span><input id="vatToggle" type="checkbox" checked></label>
+    <label><span data-i18n="discount">خصم ٪</span><input id="discount" type="number" min="0" max="100" value="0"></label>
+    <label class="wide"><span data-i18n="notes">ملاحظات / شروط الدفع</span><input id="notes" placeholder="الدفع عند الاستلام / تحويل بنكي"></label>
+  </div>
+
+  <div class="actions">
+    <button id="pdfBtn" class="primary" type="button" data-i18n="downloadPdf">⬇ تحميل PDF</button>
+    <button id="waBtn" class="wa" type="button" data-i18n="shareWa">مشاركة واتساب</button>
+    <button id="saveBtn" class="ghost" type="button" data-i18n="saveDoc">حفظ ومتابعة الدفع</button>
+  </div>
+  <p class="fine" data-i18n="fine">بياناتك تبقى في متصفحك. هذه الأداة ليست نظام فوترة معتمدًا للمرحلة الثانية (فاتورة) لدى زاتكا.</p>
+
+  <h2 data-i18n="history">فواتيري المحفوظة</h2>
+  <div id="history" class="history"></div>
+</section>
+
+<section class="panel preview-wrap">
+  <div id="preview" class="preview">
+    <div class="p-head">
+      <div><h1 id="pTitle">فاتورة ضريبية</h1><p id="pBiz" class="p-biz"></p><p id="pBizMeta" class="muted"></p></div>
+      <div class="p-meta"><p><span data-i18n="docNo">رقم المستند</span>: <strong id="pDocNo"></strong></p><p><span data-i18n="date">التاريخ</span>: <strong id="pDate"></strong></p></div>
+    </div>
+    <p class="p-cust"><span data-i18n="billedTo">إلى:</span> <strong id="pCust"></strong></p>
+    <table><thead><tr><th data-i18n="item">البند</th><th data-i18n="qty">الكمية</th><th data-i18n="price">السعر</th><th data-i18n="amount">المبلغ</th></tr></thead><tbody id="pItems"></tbody></table>
+    <div class="p-foot">
+      <div id="qrBox" class="qr"></div>
+      <div class="totals">
+        <p><span data-i18n="subtotal">المجموع قبل الضريبة</span><strong id="pSub"></strong></p>
+        <p id="pDiscRow"><span data-i18n="discountAmt">الخصم</span><strong id="pDisc"></strong></p>
+        <p><span data-i18n="vatAmt">ضريبة 15٪</span><strong id="pVat"></strong></p>
+        <p class="grand"><span data-i18n="total">الإجمالي (ر.س)</span><strong id="pTotal"></strong></p>
+      </div>
+    </div>
+    <p id="pNotes" class="muted"></p>
+    <p class="p-brand">ASLAM Tools · aslam-tools.pages.dev/invoice</p>
+  </div>
+</section>
+</main>
+<script src="invoice.js"></script>
+</body>
+</html>
