@@ -16,7 +16,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ASLAM Tools Invoice","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"SAR"},"inLanguage":["ar","en","hi","ur"],"url":"https://aslam-tools.pages.dev/en"}</script>
 <link rel="stylesheet" href="invoice.css"><style>body:not(.settings) .settings-only{display:none!important}body:not(.settings) .brand{display:none}#settingsBtn{padding:8px 14px;font-size:20px}</style>
-<script src="qrcode.min.js" defer></script>
 </head>
 <body>
 <div class="bg"></div>
@@ -29,7 +28,6 @@
 <div class="settings-only seo"><h1>منشئ فواتير مجاني للمحلات</h1><p>اضغط على صورة المنتج لإضافته، يظهر المجموع مباشرة، ثم شارك الفاتورة عبر واتساب أو اطبعها. مجاني، بدون تسجيل، ويعمل بدون إنترنت بعد أول فتح.</p><div class="faq"><h2>أسئلة شائعة</h2>
 <p><strong>هل منشئ الفواتير مجاني؟</strong> نعم، مجاني بالكامل وبدون تسجيل.</p>
 <p><strong>هل يعمل بدون إنترنت؟</strong> نعم، بعد أول فتح يعمل بدون إنترنت وتبقى بياناتك في جوالك.</p>
-<p><strong>هل يدعم ضريبة القيمة المضافة؟</strong> نعم، ضريبة 15٪ شاملة السعر مع رمز QR عند إدخال الرقم الضريبي.</p>
 <p><strong>كيف أشارك الفاتورة؟</strong> بضغطة واحدة عبر واتساب كصورة فيها كل البنود والمجموع.</p>
 <nav><a href="/invoice">العربية</a> · <a href="/en">English</a> · <a href="/hi">हिन्दी</a> · <a href="/ur">اردو</a></nav></div></div>
 <section class="panel editor">
@@ -47,14 +45,12 @@
   <details class="more settings-only" open><summary data-i18n="moreOpts">⚙ خيارات إضافية (اختياري)</summary>
     <div class="grid">
       <label><span data-i18n="bizName">اسم المحل</span><input id="bizName" autocomplete="organization"></label>
-      <label><span data-i18n="vatNo">الرقم الضريبي (15 رقم)</span><input id="vatNo" inputmode="numeric" maxlength="15" placeholder="3xxxxxxxxxxxxx3"><small id="vatWarn" class="warn"></small></label>
       <label><span data-i18n="phone">رقم الجوال / واتساب</span><input id="bizPhone" inputmode="tel" placeholder="05xxxxxxxx"></label>
       <label><span data-i18n="city">المدينة</span><input id="bizCity"></label>
       <label><span data-i18n="custName">اسم الزبون</span><input id="custName"></label>
       <label><span data-i18n="custPhone">جوال الزبون (للواتساب)</span><input id="custPhone" inputmode="tel" placeholder="05xxxxxxxx"></label>
       <label><span data-i18n="docNo">رقم المستند</span><input id="docNo" readonly></label>
       <label><span data-i18n="date">التاريخ</span><input id="docDate" type="date"></label>
-      <label class="switch-row"><span data-i18n="vat15">ضريبة 15٪ (شاملة السعر)</span><input id="vatToggle" type="checkbox"></label>
       <label><span data-i18n="discount">خصم ٪</span><input id="discount" type="number" min="0" max="100" value="0"></label>
       <label class="wide"><span data-i18n="notes">ملاحظات</span><input id="notes"></label><label><span data-i18n="pin">رمز قفل الإعدادات (اختياري)</span><input id="pinSet" inputmode="numeric" maxlength="6"></label>
     </div>
@@ -65,7 +61,7 @@
     <button id="pdfBtn" class="primary settings-only" type="button" data-i18n="pdf">🖨 طباعة / PDF</button>
     <button id="saveBtn" class="ghost settings-only" type="button" data-i18n="save">💾 حفظ</button>
   </div></div>
-  <p class="settings-only fine" data-i18n="fine">بياناتك في جوالك فقط. ليست نظام فوترة معتمدًا من زاتكا (المرحلة الثانية).</p>
+  <p class="settings-only fine" data-i18n="fine">بياناتك في جوالك فقط.</p>
   <button id="voiceBtn" class="settings-only ghost" type="button" data-i18n="voice">🔊 المبلغ</button>
   <details class="settings-only more"><summary data-i18n="setup">⚙ إعداد المنتجات</summary>
     <div class="grid"><label><span data-i18n="pName">اسم المنتج</span><input id="pName"></label>
@@ -82,17 +78,15 @@
 <section class="panel preview-wrap settings-only">
   <div id="preview" class="preview">
     <div class="p-head">
-      <div><h1 id="pTitle">فاتورة ضريبية</h1><p id="pBiz" class="p-biz"></p><p id="pBizMeta" class="muted"></p></div>
+      <div><h1 id="pTitle">فاتورة</h1><p id="pBiz" class="p-biz"></p><p id="pBizMeta" class="muted"></p></div>
       <div class="p-meta"><p><span data-i18n="docNo">رقم المستند</span>: <strong id="pDocNo"></strong></p><p><span data-i18n="date">التاريخ</span>: <strong id="pDate"></strong></p></div>
     </div>
     <p class="p-cust"><span data-i18n="billedTo">إلى:</span> <strong id="pCust"></strong></p>
     <table><thead><tr><th data-i18n="item">البند</th><th data-i18n="qty">الكمية</th><th data-i18n="price">السعر</th><th data-i18n="amount">المبلغ</th></tr></thead><tbody id="pItems"></tbody></table>
     <div class="p-foot">
-      <div id="qrBox" class="qr"></div>
       <div class="totals">
-        <p><span data-i18n="subtotal">المجموع قبل الضريبة</span><strong id="pSub"></strong></p>
+        <p><span data-i18n="subtotal">المجموع</span><strong id="pSub"></strong></p>
         <p id="pDiscRow"><span data-i18n="discountAmt">الخصم</span><strong id="pDisc" dir="ltr"></strong></p>
-        <p id="pVatRow"><span data-i18n="vatAmt">ضريبة 15٪</span><strong id="pVat"></strong></p>
         <p class="grand"><span data-i18n="total">الإجمالي (ر.س)</span><strong id="pTotal"></strong></p>
       </div>
     </div>

@@ -36,7 +36,6 @@ input:focus{outline:2px solid #818cf8;border-color:transparent}
 .p-meta{text-align:end;font-size:13px}.p-cust{margin:16px 0}
 table{width:100%;border-collapse:collapse}th{background:#eef2ff;padding:10px;text-align:start}td{padding:10px;border-bottom:1px solid #e2e8f0}
 .p-foot{display:flex;justify-content:space-between;gap:16px;margin-top:18px;align-items:flex-end}
-.qr{width:118px;height:118px;display:grid;place-items:center}.qr img,.qr canvas{width:118px!important;height:118px!important}
 .totals{min-width:230px}.totals p{display:flex;justify-content:space-between;gap:20px;margin:7px 0}
 .grand{font-size:19px;color:#4338ca;border-top:2px solid #e0e7ff;padding-top:10px}
 .p-brand{text-align:center;color:#94a3b8;font-size:12px;margin-top:22px}
@@ -80,7 +79,7 @@ html,body{overflow-x:hidden;max-width:100%}
 .totals{min-width:0;flex:1}
 .hist{flex-wrap:wrap}
 .p-head{flex-wrap:wrap}
-@media(max-width:600px){.preview{padding:16px}.p-foot{gap:8px}.qr{width:96px;height:96px}.qr img,.qr canvas{width:96px!important;height:96px!important}}
+@media(max-width:600px){.preview{padding:16px}.p-foot{gap:8px}}
 
 .tile-ctr{display:flex;gap:8px;margin-top:6px}
 .tile-ctr button{width:52px;height:48px;border:0;border-radius:14px;background:#e0e7ff;color:#4338ca;font-size:26px;font-weight:900;cursor:pointer}
