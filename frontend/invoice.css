@@ -81,3 +81,12 @@ html,body{overflow-x:hidden;max-width:100%}
 .hist{flex-wrap:wrap}
 .p-head{flex-wrap:wrap}
 @media(max-width:600px){.preview{padding:16px}.p-foot{gap:8px}.qr{width:96px;height:96px}.qr img,.qr canvas{width:96px!important;height:96px!important}}
+
+.tile-ctr{display:flex;gap:8px;margin-top:6px}
+.tile-ctr button{width:52px;height:48px;border:0;border-radius:14px;background:#e0e7ff;color:#4338ca;font-size:26px;font-weight:900;cursor:pointer}
+.paymodal{position:fixed;inset:0;background:#0f172a99;display:grid;place-items:center;z-index:60;padding:20px}
+.paymodal[hidden]{display:none}
+.paycard{background:#fff;border-radius:24px;padding:24px;width:100%;max-width:380px;text-align:center}
+.paycard p{font-size:24px;font-weight:900;margin:0 0 18px}
+.paycard button{display:block;width:100%;padding:22px;border:0;border-radius:18px;font-size:22px;font-weight:900;cursor:pointer;margin-bottom:12px;color:#fff}
+#cashBtn{background:#16a34a}#laterBtn{background:#f59e0b}

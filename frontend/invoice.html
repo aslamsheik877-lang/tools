@@ -19,49 +19,45 @@
 <main class="layout">
 <section class="panel editor">
   <div class="seg" role="tablist">
-    <button id="modeInvoice" class="seg-btn active" type="button" data-i18n="invoice">فاتورة</button>
-    <button id="modeQuote" class="seg-btn" type="button" data-i18n="quote">عرض سعر</button>
+    <button id="modeInvoice" class="seg-btn active" type="button" data-i18n="invoice">🧾 فاتورة</button>
+    <button id="modeQuote" class="seg-btn" type="button" data-i18n="quote">📋 عرض سعر</button>
   </div>
-
-  <h2 data-i18n="shop">١ · اسم محلك</h2>
-  <div class="grid">
-    <label><span data-i18n="bizName">اسم المحل</span><input id="bizName" autocomplete="organization" placeholder="مثال: استوديو النور"></label>
-    <details class="more"><summary data-i18n="moreOpts">خيارات إضافية (اختياري)</summary><div class="grid"><label><span data-i18n="vatNo">الرقم الضريبي (15 رقم)</span><input id="vatNo" inputmode="numeric" maxlength="15" placeholder="3xxxxxxxxxxxxx3"><small id="vatWarn" class="warn"></small></label>
-    <label><span data-i18n="phone">رقم الجوال / واتساب</span><input id="bizPhone" inputmode="tel" placeholder="05xxxxxxxx"></label>
-    <label><span data-i18n="city">المدينة</span><input id="bizCity" placeholder="الرياض"></label></div></details>
+  <h2 data-i18n="items">٣ · وش بعت؟ اضغط على المنتج</h2>
+  <div id="products" class="products"></div>
+  <button id="editToggle" class="ghost" type="button" data-i18n="editItems">✏ تعديل البنود</button>
+  <div id="editBox" hidden>
+    <div id="items"></div>
+    <button id="addItem" class="ghost" type="button" data-i18n="addItem">+ شيء آخر</button>
   </div>
-
-  <h2 data-i18n="customer">٢ · اسم الزبون</h2>
-  <div class="grid">
-    <label><span data-i18n="custName">اسم ٢ · اسم الزبون</span><input id="custName" placeholder="اسم ٢ · اسم الزبون أو الشركة"></label>
-    <label><span data-i18n="custPhone">جوال ٢ · اسم الزبون (للواتساب)</span><input id="custPhone" inputmode="tel" placeholder="05xxxxxxxx"></label>
-    <label><span data-i18n="docNo">رقم المستند</span><input id="docNo"></label>
-    <label><span data-i18n="date">التاريخ</span><input id="docDate" type="date"></label>
-  </div>
-
-  <h2 data-i18n="items">٣ · وش بعت؟ اكتب الشيء وسعره</h2>
-  <div id="products" class="products"></div><div id="items"></div>
-  <button id="addItem" class="ghost" type="button" data-i18n="addItem">+ + شيء آخر</button>
-
-  <div class="grid opts">
-    <label class="switch-row"><span data-i18n="vat15">ضريبة القيمة المضافة 15٪</span><input id="vatToggle" type="checkbox"></label>
-    <label><span data-i18n="discount">خصم ٪</span><input id="discount" type="number" min="0" max="100" value="0"></label>
-    <label class="wide"><span data-i18n="notes">ملاحظات / شروط الدفع</span><input id="notes" placeholder="الدفع عند الاستلام / تحويل بنكي"></label>
-  </div>
-
+  <details class="more"><summary data-i18n="moreOpts">⚙ خيارات إضافية (اختياري)</summary>
+    <div class="grid">
+      <label><span data-i18n="bizName">اسم المحل</span><input id="bizName" autocomplete="organization"></label>
+      <label><span data-i18n="vatNo">الرقم الضريبي (15 رقم)</span><input id="vatNo" inputmode="numeric" maxlength="15" placeholder="3xxxxxxxxxxxxx3"><small id="vatWarn" class="warn"></small></label>
+      <label><span data-i18n="phone">رقم الجوال / واتساب</span><input id="bizPhone" inputmode="tel" placeholder="05xxxxxxxx"></label>
+      <label><span data-i18n="city">المدينة</span><input id="bizCity"></label>
+      <label><span data-i18n="custName">اسم الزبون</span><input id="custName"></label>
+      <label><span data-i18n="custPhone">جوال الزبون (للواتساب)</span><input id="custPhone" inputmode="tel" placeholder="05xxxxxxxx"></label>
+      <label><span data-i18n="docNo">رقم المستند</span><input id="docNo" readonly></label>
+      <label><span data-i18n="date">التاريخ</span><input id="docDate" type="date"></label>
+      <label class="switch-row"><span data-i18n="vat15">ضريبة 15٪ (شاملة السعر)</span><input id="vatToggle" type="checkbox"></label>
+      <label><span data-i18n="discount">خصم ٪</span><input id="discount" type="number" min="0" max="100" value="0"></label>
+      <label class="wide"><span data-i18n="notes">ملاحظات</span><input id="notes"></label>
+    </div>
+  </details>
   <div class="stickybar"><div class="stickytotal"><span data-i18n="total">الإجمالي (ر.س)</span><strong id="stickyTotal">0.00</strong></div><div class="actions">
-    <button id="newBtn" class="primary" type="button" data-i18n="newBill">✅ جديد</button><button id="pdfBtn" class="primary" type="button" data-i18n="pdf">🖨 طباعة / PDF</button>
+    <button id="newBtn" class="primary" type="button" data-i18n="newBill">✅ جديد</button>
     <button id="waBtn" class="wa" type="button" data-i18n="wa">💬 واتساب</button>
+    <button id="pdfBtn" class="primary" type="button" data-i18n="pdf">🖨 طباعة / PDF</button>
     <button id="saveBtn" class="ghost" type="button" data-i18n="save">💾 حفظ</button>
   </div></div>
-  <p class="fine" data-i18n="fine">بياناتك تبقى في متصفحك. هذه الأداة ليست نظام فوترة معتمدًا للمرحلة الثانية (فاتورة) لدى زاتكا.</p>
-
+  <p class="fine" data-i18n="fine">بياناتك في جوالك فقط. ليست نظام فوترة معتمدًا من زاتكا (المرحلة الثانية).</p>
   <button id="voiceBtn" class="ghost" type="button" data-i18n="voice">🔊 المبلغ</button>
   <details class="more"><summary data-i18n="setup">⚙ إعداد المنتجات</summary>
     <div class="grid"><label><span data-i18n="pName">اسم المنتج</span><input id="pName"></label>
     <label><span data-i18n="pPrice">السعر</span><input id="pPrice" type="number" min="0" step="any"></label>
     <label><span data-i18n="pPhoto">📷 صورة</span><input id="pPhoto" type="file" accept="image/*"></label></div>
-    <button id="pAdd" class="ghost" type="button" data-i18n="pAdd">+ أضف منتج</button></details>
+    <button id="pAdd" class="ghost" type="button" data-i18n="pAdd">+ أضف منتج</button>
+    <div id="productList" class="history"></div></details>
   <div class="actions"><button id="backupBtn" class="ghost" type="button" data-i18n="backup">⬇ نسخة احتياطية</button>
   <label class="ghost filebtn"><span data-i18n="restore">⬆ استرجاع</span><input id="restoreFile" type="file" accept=".json" hidden></label></div>
   <h2 data-i18n="history">🧾 فواتيري</h2>
@@ -89,7 +85,12 @@
     <p class="p-brand">ASLAM Tools · aslam-tools.pages.dev/invoice</p>
   </div>
 </section>
-</main><div id="toast" class="toast" hidden></div>
+</main>
+<div id="payModal" class="paymodal" hidden><div class="paycard">
+<p data-i18n="paidQ">الزبون دفع؟</p>
+<button id="cashBtn" type="button" data-i18n="cashPaid">💵 دفع كاش</button>
+<button id="laterBtn" type="button" data-i18n="payLater">🕐 يدفع بعدين</button>
+</div></div><div id="toast" class="toast" hidden></div>
 <script src="invoice.js"></script>
 </body>
 </html>
