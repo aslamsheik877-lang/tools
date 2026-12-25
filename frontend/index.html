@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASLAM Tools — Video Downloader (Private)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap">
+  <h1>Video Downloader</h1>
+  <p class="sub">ASLAM Tools — private prototype</p>
+
+  <section class="card">
+    <label for="url">Video link</label>
+    <input id="url" type="url" placeholder="https://..." autocomplete="off"
+           inputmode="url">
+    <button id="infoBtn" class="secondary" type="button">Check video</button>
+
+    <div id="meta" class="meta" hidden>
+      <img id="thumb" alt="" hidden>
+      <p><strong id="title"></strong><br><span id="uploader" class="muted"></span></p>
+    </div>
+
+    <label for="quality">Quality</label>
+    <select id="quality">
+      <option value="360">360p</option>
+      <option value="720" selected>720p</option>
+      <option value="audio">Audio only (MP3)</option>
+    </select>
+
+    <button id="dlBtn" type="button">Download</button>
+
+    <div id="progressWrap" hidden>
+      <div class="bar"><div id="barFill"></div></div>
+      <p id="progressText" class="muted"></p>
+    </div>
+
+    <p id="status" role="status"></p>
+    <p class="note">Sirf wohi video download karein jo aapki apni ho ya jiske
+      download ki aapko permission ho. Max 30 minutes, ek time par ek download.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
