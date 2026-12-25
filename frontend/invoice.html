@@ -3,9 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>منشئ فواتير وعروض أسعار مجاني | ASLAM Tools</title>
+<title>منشئ فواتير مجاني للمحلات | ASLAM Tools</title>
 <meta name="google" content="notranslate">
-<meta name="description" content="أنشئ فاتورة ضريبية أو عرض سعر بالعربي مع ضريبة 15٪ ورمز QR، وحمّل PDF وشاركه عبر واتساب. مجاني، بدون تسجيل.">
+<meta name="description" content="منشئ فواتير مجاني للمحلات: اضغط على صورة المنتج، يطلع المجموع، وشارك الفاتورة واتساب. بدون تسجيل، يعمل بدون إنترنت، بالعربي والإنجليزي والهندي والأردو.">
+<link rel="canonical" href="https://aslam-tools.pages.dev/invoice">
+<meta property="og:title" content="منشئ فواتير مجاني للمحلات | ASLAM Tools">
+<meta property="og:description" content="فاتورة في ٣ ضغطات: صورة المنتج، المجموع، واتساب. مجاني وبدون تسجيل.">
+<meta property="og:image" content="https://aslam-tools.pages.dev/og-invoice.svg">
+<meta property="og:url" content="https://aslam-tools.pages.dev/invoice">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ASLAM Tools Invoice","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"SAR"},"inLanguage":["ar","en","hi","ur"],"url":"https://aslam-tools.pages.dev/invoice"}</script>
 <link rel="stylesheet" href="invoice.css">
 <script src="qrcode.min.js" defer></script>
 </head>
@@ -13,23 +22,24 @@
 <div class="bg"></div>
 <header class="top">
   <div class="brand"><span class="logo">🧾</span><div><strong>ASLAM Tools</strong><small data-i18n="tagline">فاتورة في ٢٠ ثانية</small></div></div>
-  <select id="langSel" class="chip"><option value="ar">العربية</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="ur">اردو</option></select>
+  <button id="settingsBtn" class="chip" type="button" aria-label="Settings">⚙</button><select id="langSel" class="chip settings-only"><option value="ar">العربية</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="ur">اردو</option></select>
 </header>
 
 <main class="layout">
+<div class="settings-only seo"><h1>منشئ فواتير مجاني للمحلات</h1><p>اضغط على صورة المنتج لإضافته، يظهر المجموع مباشرة، ثم شارك الفاتورة عبر واتساب أو اطبعها. مجاني، بدون تسجيل، ويعمل بدون إنترنت بعد أول فتح.</p></div>
 <section class="panel editor">
-  <div class="seg" role="tablist">
+  <div class="seg settings-only" role="tablist">
     <button id="modeInvoice" class="seg-btn active" type="button" data-i18n="invoice">🧾 فاتورة</button>
     <button id="modeQuote" class="seg-btn" type="button" data-i18n="quote">📋 عرض سعر</button>
   </div>
   <h2 data-i18n="items">٣ · وش بعت؟ اضغط على المنتج</h2>
   <div id="products" class="products"></div>
-  <button id="editToggle" class="ghost" type="button" data-i18n="editItems">✏ تعديل البنود</button>
-  <div id="editBox" hidden>
+  <button id="editToggle" class="ghost settings-only" type="button" data-i18n="editItems">✏ تعديل البنود</button>
+  <div id="editBox" class="settings-only" hidden>
     <div id="items"></div>
     <button id="addItem" class="ghost" type="button" data-i18n="addItem">+ شيء آخر</button>
   </div>
-  <details class="more"><summary data-i18n="moreOpts">⚙ خيارات إضافية (اختياري)</summary>
+  <details class="more settings-only" open><summary data-i18n="moreOpts">⚙ خيارات إضافية (اختياري)</summary>
     <div class="grid">
       <label><span data-i18n="bizName">اسم المحل</span><input id="bizName" autocomplete="organization"></label>
       <label><span data-i18n="vatNo">الرقم الضريبي (15 رقم)</span><input id="vatNo" inputmode="numeric" maxlength="15" placeholder="3xxxxxxxxxxxxx3"><small id="vatWarn" class="warn"></small></label>
@@ -41,30 +51,30 @@
       <label><span data-i18n="date">التاريخ</span><input id="docDate" type="date"></label>
       <label class="switch-row"><span data-i18n="vat15">ضريبة 15٪ (شاملة السعر)</span><input id="vatToggle" type="checkbox"></label>
       <label><span data-i18n="discount">خصم ٪</span><input id="discount" type="number" min="0" max="100" value="0"></label>
-      <label class="wide"><span data-i18n="notes">ملاحظات</span><input id="notes"></label>
+      <label class="wide"><span data-i18n="notes">ملاحظات</span><input id="notes"></label><label><span data-i18n="pin">رمز قفل الإعدادات (اختياري)</span><input id="pinSet" inputmode="numeric" maxlength="6"></label>
     </div>
   </details>
   <div class="stickybar"><div class="stickytotal"><span data-i18n="total">الإجمالي (ر.س)</span><strong id="stickyTotal">0.00</strong></div><div class="actions">
-    <button id="newBtn" class="primary" type="button" data-i18n="newBill">✅ جديد</button>
+    <button id="newBtn" class="primary" type="button" data-i18n="done">✅ تم</button>
     <button id="waBtn" class="wa" type="button" data-i18n="wa">💬 واتساب</button>
-    <button id="pdfBtn" class="primary" type="button" data-i18n="pdf">🖨 طباعة / PDF</button>
-    <button id="saveBtn" class="ghost" type="button" data-i18n="save">💾 حفظ</button>
+    <button id="pdfBtn" class="primary settings-only" type="button" data-i18n="pdf">🖨 طباعة / PDF</button>
+    <button id="saveBtn" class="ghost settings-only" type="button" data-i18n="save">💾 حفظ</button>
   </div></div>
-  <p class="fine" data-i18n="fine">بياناتك في جوالك فقط. ليست نظام فوترة معتمدًا من زاتكا (المرحلة الثانية).</p>
-  <button id="voiceBtn" class="ghost" type="button" data-i18n="voice">🔊 المبلغ</button>
-  <details class="more"><summary data-i18n="setup">⚙ إعداد المنتجات</summary>
+  <p class="settings-only fine" data-i18n="fine">بياناتك في جوالك فقط. ليست نظام فوترة معتمدًا من زاتكا (المرحلة الثانية).</p>
+  <button id="voiceBtn" class="settings-only ghost" type="button" data-i18n="voice">🔊 المبلغ</button>
+  <details class="settings-only more"><summary data-i18n="setup">⚙ إعداد المنتجات</summary>
     <div class="grid"><label><span data-i18n="pName">اسم المنتج</span><input id="pName"></label>
     <label><span data-i18n="pPrice">السعر</span><input id="pPrice" type="number" min="0" step="any"></label>
     <label><span data-i18n="pPhoto">📷 صورة</span><input id="pPhoto" type="file" accept="image/*"></label></div>
     <button id="pAdd" class="ghost" type="button" data-i18n="pAdd">+ أضف منتج</button>
     <div id="productList" class="history"></div></details>
-  <div class="actions"><button id="backupBtn" class="ghost" type="button" data-i18n="backup">⬇ نسخة احتياطية</button>
+  <div class="settings-only actions"><button id="backupBtn" class="ghost" type="button" data-i18n="backup">⬇ نسخة احتياطية</button>
   <label class="ghost filebtn"><span data-i18n="restore">⬆ استرجاع</span><input id="restoreFile" type="file" accept=".json" hidden></label></div>
-  <h2 data-i18n="history">🧾 فواتيري</h2>
+  <h2 data-i18n="history" class="settings-only">🧾 فواتيري</h2>
   <div id="history" class="history"></div>
 </section>
 
-<section class="panel preview-wrap">
+<section class="panel preview-wrap settings-only">
   <div id="preview" class="preview">
     <div class="p-head">
       <div><h1 id="pTitle">فاتورة ضريبية</h1><p id="pBiz" class="p-biz"></p><p id="pBizMeta" class="muted"></p></div>

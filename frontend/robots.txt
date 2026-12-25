@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aslam-tools.pages.dev/sitemap.xml

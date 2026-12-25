@@ -94,3 +94,12 @@ html,body{overflow-x:hidden;max-width:100%}
 [hidden]{display:none!important}
 .prod-price.edited{color:#dc2626;background:#fee2e2;border-radius:8px;padding:2px 8px}
 #editBox{margin-top:10px}
+
+body:not(.settings) .settings-only{display:none!important}
+body.settings .layout{grid-template-columns:1fr}
+.seo{grid-column:1/-1;background:#ffffffd9;border-radius:24px;padding:18px 22px}
+.seo h1{margin:0 0 8px;font-size:24px;color:#4338ca}.seo p{margin:0;color:#475569;line-height:1.8}
+.stickytotal{font-size:34px}
+#newBtn,#waBtn{font-size:22px;padding:22px 8px}
+body:not(.settings) .actions{grid-template-columns:1fr 1fr}
+.prod{min-height:150px}.prod img{width:84px;height:84px}.prod-emoji{font-size:60px}
