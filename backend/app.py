@@ -120,6 +120,12 @@ def cleanup_expired_jobs() -> None:
 
 
 # ---------------------------------------------------------------- yt-dlp
+def _log_download_error(exc: Exception) -> None:
+    # Server-side diagnosis only: strip URLs so links/tokens never log.
+    msg = re.sub(r"https?://\S+", "<url>", str(exc))[:300]
+    print(f"yt-dlp error: {type(exc).__name__}: {msg}", flush=True)
+
+
 def get_info(url: str) -> dict:
     opts = {"quiet": True, "no_warnings": True, "noplaylist": True,
             "skip_download": True, "socket_timeout": 30}
@@ -192,7 +198,8 @@ def run_job(job_id: str, url: str, quality: str) -> None:
                     )
         except ValueError as exc:
             _fail_job(job_id, str(exc), tmp)
-        except DownloadError:
+        except DownloadError as exc:
+            _log_download_error(exc)
             _fail_job(job_id, "Site se video nahi mil saki. Link check karein, "
                               "ya site server ko block kar rahi ho sakti hai.", tmp)
         except Exception:
@@ -322,8 +329,11 @@ class Handler(BaseHTTPRequestHandler):
                 self._send_json(202, {"job_id": job_id, "status": "queued"})
         except ValueError as exc:
             self._send_json(400, {"error": str(exc)})
-        except DownloadError:
-            self._send_json(502, {"error": "Site se video nahi mil saki. Link "
+        except DownloadError as exc:
+            _log_download_error(exc)
+            # 422 (not 502): a 502 body gets replaced by Cloudflare's own
+            # error page, hiding this JSON message from the frontend.
+            self._send_json(422, {"error": "Site se video nahi mil saki. Link "
                                            "check karein, ya site server ko "
                                            "block kar rahi ho sakti hai."})
         except Exception:
