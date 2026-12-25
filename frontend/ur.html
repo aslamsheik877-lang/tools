@@ -15,7 +15,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ASLAM Tools Invoice","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"SAR"},"inLanguage":["ar","en","hi","ur"],"url":"https://aslam-tools.pages.dev/ur"}</script>
-<link rel="stylesheet" href="invoice.css">
+<link rel="stylesheet" href="invoice.css"><style>body:not(.settings) .settings-only{display:none!important}body:not(.settings) .brand{display:none}#settingsBtn{padding:8px 14px;font-size:20px}</style>
 <script src="qrcode.min.js" defer></script>
 </head>
 <body>
@@ -71,7 +71,7 @@
   <div class="settings-only actions"><button id="backupBtn" class="ghost" type="button" data-i18n="backup">⬇ نسخة احتياطية</button>
   <label class="ghost filebtn"><span data-i18n="restore">⬆ استرجاع</span><input id="restoreFile" type="file" accept=".json" hidden></label></div>
   <h2 data-i18n="history" class="settings-only">🧾 فواتيري</h2>
-  <div id="history" class="history"></div>
+  <div id="history" class="history settings-only"></div>
 </section>
 
 <section class="panel preview-wrap settings-only">
