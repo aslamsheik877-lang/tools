@@ -90,3 +90,7 @@ html,body{overflow-x:hidden;max-width:100%}
 .paycard p{font-size:24px;font-weight:900;margin:0 0 18px}
 .paycard button{display:block;width:100%;padding:22px;border:0;border-radius:18px;font-size:22px;font-weight:900;cursor:pointer;margin-bottom:12px;color:#fff}
 #cashBtn{background:#16a34a}#laterBtn{background:#f59e0b}
+
+[hidden]{display:none!important}
+.prod-price.edited{color:#dc2626;background:#fee2e2;border-radius:8px;padding:2px 8px}
+#editBox{margin-top:10px}

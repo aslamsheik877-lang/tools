@@ -33,8 +33,8 @@ function tlvQr(){const enc=new TextEncoder(),t=totals();
  const fields=[$("bizName").value.trim(),digits($("vatNo").value).replace(/\D/g,""),new Date().toISOString().replace(/\.\d+Z$/,"Z"),t.total.toFixed(2),t.vat.toFixed(2)];
  let bytes=[];fields.forEach((v,i)=>{const b=enc.encode(v);bytes.push(i+1,b.length,...b)});
  return btoa(String.fromCharCode(...bytes))}
-function currentBill(){const t=totals();return{docNo:$("docNo").value,date:$("docDate").value,mode,cust:$("custName").value,custPhone:$("custPhone").value,
- items:t.rows.map(r=>({name:r.name,qty:r.qty,price:r.price})),discount:parseFloat($("discount").value)||0,vat:vatOn(),sub:t.sub,disc:t.disc,vatAmt:t.vat,total:t.total,notes:$("notes").value}}
+let currentPaid=false;function currentBill(){const t=totals();return{docNo:$("docNo").value,date:$("docDate").value,mode,cust:$("custName").value,custPhone:$("custPhone").value,
+ items:t.rows.map(r=>({name:r.name,qty:r.qty,price:r.price})),discount:parseFloat($("discount").value)||0,vat:vatOn(),sub:t.sub,disc:t.disc,vatAmt:t.vat,total:t.total,notes:$("notes").value,paid:currentPaid}}
 function render(){const t=L[lang],{rows,sub,disc,vat,total}=totals();
  $("pTitle").textContent=mode==="quote"?t.quoteTitle:(vatOn()?t.taxInvoice:t.plainInvoice);
  $("pBiz").textContent=$("bizName").value;
@@ -55,7 +55,8 @@ function products(){return store("aslam-products")||[]}
 function renderProducts(){const box=$("products");if(!box)return;box.innerHTML="";
  products().forEach(p=>{const inBill=[...document.querySelectorAll(".item")].find(r=>r.querySelector(".i-name").value===p.name);
   const b=document.createElement("button");b.type="button";b.className="prod"+(inBill?" inbill":"");
-  b.innerHTML=(p.photo?`<img alt="">`:`<span class="prod-emoji">🛒</span>`)+`<span class="prod-name"></span><span class="prod-price">${fmt(p.price)}</span>`+(inBill?`<span class="prod-qty">${inBill.querySelector(".i-qty").value}</span>`:"");
+  const linePrice=inBill?parseFloat(inBill.querySelector(".i-price").value)||0:p.price;
+  b.innerHTML=(p.photo?`<img alt="">`:`<span class="prod-emoji">🛒</span>`)+`<span class="prod-name"></span><span class="prod-price${linePrice!==p.price?" edited":""}">${fmt(linePrice)}${linePrice!==p.price?" ✏":""}</span>`+(inBill?`<span class="prod-qty">${inBill.querySelector(".i-qty").value}</span>`:"");
   if(p.photo)b.querySelector("img").src=p.photo;b.querySelector(".prod-name").textContent=p.name;
   const ctr=document.createElement("span");ctr.className="tile-ctr";
   const minus=document.createElement("button");minus.type="button";minus.textContent="−";
@@ -76,9 +77,9 @@ function renderProductList(){const box=$("productList");if(!box)return;box.inner
 function history(){return store("aslam-bills")||[]}
 function saveBill(){consumeDocNo($("docNo").value);const h=history(),bill={...currentBill(),paid:false,savedAt:Date.now()};
  const ex=h.findIndex(d=>d.docNo===bill.docNo);
- if(ex>=0)h[ex]={...bill,paid:h[ex].paid};else h.push(bill);
+ if(ex>=0)h[ex]={...bill,paid:bill.paid||h[ex].paid};else h.push(bill);
  store("aslam-bills",h);renderHistory();return bill}
-function loadBill(d,skipSave){if(!skipSave&&totals().rows.length&&$("docNo").value!==d.docNo)saveBill();mode=d.mode||"invoice";loadedVat=!!d.vat;$("docNo").value=d.docNo;$("docDate").value=d.date||localDate();
+function loadBill(d,skipSave){if(!skipSave&&totals().rows.length&&$("docNo").value!==d.docNo)saveBill();mode=d.mode||"invoice";loadedVat=!!d.vat;currentPaid=!!d.paid;$("docNo").value=d.docNo;$("docDate").value=d.date||localDate();
  $("custName").value=d.cust||"";$("custPhone").value=d.custPhone||"";$("discount").value=d.discount||0;$("notes").value=d.notes||"";
  $("items").innerHTML="";(d.items||[]).forEach(i=>itemRow(i.name,i.qty,i.price));
  if(!(d.items||[]).length)itemRow();syncMode();render();window.scrollTo({top:0,behavior:"smooth"})}
@@ -96,29 +97,29 @@ function renderHistory(){const t=L[lang],h=history(),box=$("history");box.innerH
    r.onclick=()=>window.open(`https://wa.me/${phoneSA(d.custPhone)}?text=${encodeURIComponent(d.docNo+" — "+fmt(d.total)+" SAR")}`,"_blank");el.appendChild(r)}
   box.appendChild(el)})}
 function billText(){const b=currentBill(),t=L[lang];
- return `${$("bizName").value}\n${b.docNo} · ${b.date}\n`+b.items.map(i=>`${i.name} ×${i.qty} = ${fmt(i.qty*i.price)}`).join("\n")+
+ return `${$("bizName").value}\n${b.docNo} · ${b.date}\n`+b.items.map(i=>`${i.name} ${i.qty} × ${fmt(i.price)} = ${fmt(i.qty*i.price)}`).join("\n")+
  (b.disc?`\n${t.discountAmt}: -${fmt(b.disc)}`:"")+(b.vat?`\n${t.vatAmt}: ${fmt(b.vatAmt)}`:"")+`\n${t.total}: ${fmt(b.total)} SAR`}
 async function billImage(){const b=currentBill(),t=L[lang],c=document.createElement("canvas");
  c.width=800;c.height=340+b.items.length*56+260;const x=c.getContext("2d");
  x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.fillStyle="#111827";x.font="bold 40px sans-serif";
- x.fillText($("bizName").value||"ASLAM Tools",40,70);x.font="26px sans-serif";
+ x.fillText($("bizName").value,40,70);x.font="26px sans-serif";if($("bizPhone").value)x.fillText($("bizPhone").value,520,70);
  x.fillText(b.docNo+" · "+b.date,40,115);
  if(b.cust)x.fillText(t.billedTo+" "+b.cust,40,155);
  if(b.vat)x.fillText("VAT: "+digits($("vatNo").value).replace(/\D/g,""),40,195);
- let y=260;b.items.forEach(i=>{x.fillText(`${i.name} ×${i.qty}`,40,y);x.fillText(fmt(i.qty*i.price),620,y);y+=56});
+ let y=260;b.items.forEach(i=>{x.fillText(`${i.name} ${i.qty} × ${fmt(i.price)}`,40,y);x.fillText(fmt(i.qty*i.price),620,y);y+=56});
  x.fillText(t.subtotal+": "+fmt(b.sub),40,y+10);y+=50;
  if(b.disc){x.fillText(t.discountAmt+": -"+fmt(b.disc),40,y);y+=50}
  if(b.vat){x.fillText(t.vatAmt+": "+fmt(b.vatAmt),40,y);y+=50}
- x.font="bold 40px sans-serif";x.fillText(t.total+": "+fmt(b.total)+" SAR",40,y+20);
+ x.font="bold 40px sans-serif";x.fillText(t.total+": "+fmt(b.total)+" SAR",40,y+20);x.font="bold 30px sans-serif";x.fillStyle=b.paid?"#16a34a":"#dc2626";x.fillText(b.paid?t.paid:t.unpaid,40,y+75);x.fillStyle="#111827";
  const qrImg=$("qrBox").querySelector("img,canvas");
  if(qrImg){try{x.drawImage(qrImg,600,y-140,160,160)}catch{}}
  return new Promise(r=>c.toBlob(r,"image/png"))}
-async function shareWA(){saveBill();const text=billText();
+async function shareWA(){if(!$("bizName").value.trim()){document.querySelectorAll("details.more")[0].open=true;$("bizName").focus();$("bizName").scrollIntoView({behavior:"smooth",block:"center"});return}saveBill();const text=billText();
  try{const blob=await billImage(),file=new File([blob],$("docNo").value+".png",{type:"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return}}catch(e){if(e.name==="AbortError")return}
  window.open(`https://wa.me/${phoneSA($("custPhone").value)}?text=${encodeURIComponent(text)}`,"_blank")}
 let lastBillNo=null;function newBill(){const had=totals().rows.length;if(had){saveBill();lastBillNo=$("docNo").value;$("payModal").hidden=false}mode="invoice";$("custName").value="";$("custPhone").value="";$("discount").value=0;$("notes").value="";
- $("items").innerHTML="";itemRow();$("docDate").value=localDate();$("docNo").value=peekDocNo();syncMode();render();window.scrollTo({top:0,behavior:"smooth"})}
+ $("items").innerHTML="";itemRow();currentPaid=false;$("docDate").value=localDate();$("docNo").value=peekDocNo();syncMode();render();window.scrollTo({top:0,behavior:"smooth"})}
 function saveBillIfItems(){if(totals().rows.length)saveBill()}
 function syncMode(){$("modeInvoice").classList.toggle("active",mode==="invoice");$("modeQuote").classList.toggle("active",mode==="quote")}
 function setMode(m){if(m===mode)return;saveBillIfItems();mode=m;$("docNo").value=peekDocNo();syncMode();render()}
@@ -136,9 +137,10 @@ $("voiceBtn").onclick=()=>{const u=new SpeechSynthesisUtterance(fmt(totals().tot
 $("langSel").onchange=e=>setLang(e.target.value);
 $("pAdd").onclick=()=>{const name=$("pName").value.trim(),price=parseFloat($("pPrice").value)||0;if(!name)return;
  const ps=products();const rec={name,price,photo:$("pPhoto").dataset.img||""};
- if($("pAdd").dataset.edit!==undefined&&$("pAdd").dataset.edit!==""){ps[+$("pAdd").dataset.edit]=rec;delete $("pAdd").dataset.edit}else ps.push(rec);
+ if($("pAdd").dataset.edit!==undefined&&$("pAdd").dataset.edit!==""){ps[+$("pAdd").dataset.edit]=rec;delete $("pAdd").dataset.edit;
+  document.querySelectorAll(".item").forEach(r=>{if(r.querySelector(".i-name").value===rec.name)r.querySelector(".i-price").value=rec.price})}else ps.push(rec);
  store("aslam-products",ps);
- $("pName").value="";$("pPrice").value="";$("pPhoto").dataset.img="";renderProducts()};
+ $("pName").value="";$("pPrice").value="";$("pPhoto").dataset.img="";render()};
 $("pPhoto").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();
  img.onload=()=>{const c=document.createElement("canvas");c.width=c.height=200;const x=c.getContext("2d");
   const s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,200,200);
